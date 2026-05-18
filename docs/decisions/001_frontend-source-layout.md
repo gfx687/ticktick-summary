@@ -6,24 +6,30 @@ Accepted
 
 ## Context
 
-The first version is a browser-only Vite, React, and Tailwind app for importing a TickTick CSV export and displaying completed tasks as a heatmap. Future versions are expected to add backend functionality.
+The first version is a browser-only Vite, React, and Tailwind app for importing a TickTick CSV export and displaying completed tasks as a heatmap. Future versions are expected to add backend functionality, and that backend may not use Node.js.
 
-Using the default Vite root-level `src/` layout would be simple for v1, but it would make the later introduction of backend and shared code less explicit.
+Using the default Vite root-level package layout would be simple for v1, but it would make the repository root look like a Node.js project even if future backend code uses a different stack.
 
 ## Decision
 
-Store frontend source code under `src/web/`.
+Store the frontend package under `src/web/`.
 
 Use this initial layout:
 
 ```text
 src/
   web/
-    App.tsx
-    main.tsx
-    components/
-    lib/
-    types/
+    package.json
+    index.html
+    vite.config.ts
+    tsconfig.json
+    tailwind.config.js
+    src/
+      App.tsx
+      main.tsx
+      components/
+      lib/
+      types/
 ```
 
 Reserve these future top-level source folders:
@@ -38,7 +44,7 @@ Only move code into `src/shared/` after both frontend and backend code need the 
 
 ## Consequences
 
-- The frontend code has an explicit boundary from the start.
+- The frontend package has an explicit boundary from the start.
 - Future backend work can be added without moving the v1 app.
-- Vite configuration must point at `src/web/main.tsx`.
+- Frontend commands must be run from `src/web/`.
 - Shared code should not be introduced prematurely.

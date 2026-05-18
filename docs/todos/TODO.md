@@ -33,7 +33,7 @@ status: backlog
 
 | File | Todo | Status | Created | Resolved |
 | ---- | ---- | ------ | ------- | -------- |
-| [000_scaffold-web-app.md](000_scaffold-web-app.md) | Scaffold Web App | backlog | 2026-05-18 | null |
+| [000_scaffold-web-app.md](000_scaffold-web-app.md) | Scaffold Web App | in_progress | 2026-05-18 | null |
 | [001_parse-ticktick-csv.md](001_parse-ticktick-csv.md) | Parse TickTick CSV | backlog | 2026-05-18 | null |
 | [002_build-completion-heatmap.md](002_build-completion-heatmap.md) | Build Completion Heatmap | backlog | 2026-05-18 | null |
 | [003_show-day-task-details.md](003_show-day-task-details.md) | Show Day Task Details | backlog | 2026-05-18 | null |

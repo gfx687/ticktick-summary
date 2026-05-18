@@ -78,9 +78,18 @@ TickTick users can export task history, but the export is not easy to scan for c
 - Use Vite for the application build setup.
 - Use React for UI components and state management.
 - Use Tailwind CSS for styling.
+- Keep the frontend app and frontend tooling under `src/web/`.
 - Do not use SSR.
 - Do not require a backend service for v1.
 - Keep imported CSV data in browser memory only for v1.
+- Development must be supported through the project's devcontainer.
+
+### Development Environment
+
+- The repository must include a devcontainer configuration for local development.
+- The devcontainer must provide the Node.js/npm environment needed to run the Vite app.
+- The Vite development server must be reachable from the host machine when run inside the devcontainer.
+- Dependency installation and build verification should be performed inside the devcontainer when practical.
 
 ## Acceptance Criteria
 
@@ -91,6 +100,7 @@ TickTick users can export task history, but the export is not easy to scan for c
 - Given a malformed or unsupported CSV is imported, then the app shows an error and keeps the import flow available.
 - Given the imported CSV has no completed tasks, then the app shows an empty heatmap state and does not crash.
 - Given the app is loaded, then it runs fully in the browser without authentication, API keys, SSR, or backend calls.
+- Given a developer opens the repository in its devcontainer, then the frontend development commands can be run from inside the container.
 
 ## Open Questions
 
