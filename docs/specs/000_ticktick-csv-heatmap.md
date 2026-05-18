@@ -1,6 +1,6 @@
 ---
 creation_date: 2026-05-18
-status: backlog
+status: in_progress
 ---
 
 # TickTick CSV Completion Heatmap
