@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import {
   formatDateKey,
@@ -12,11 +12,11 @@ export function useDaySelection(completedTasks: CompletedTask[], currentYear: nu
   const [selectedDay, setSelectedDay] = useState<HeatmapDay | null>(null);
   const completedTasksByDate = useMemo(() => groupCompletedTasksByDate(completedTasks), [completedTasks]);
 
-  function clearSelectedDay() {
+  const clearSelectedDay = useCallback(() => {
     setSelectedDay(null);
-  }
+  }, []);
 
-  function selectDate(date: Date) {
+  const selectDate = useCallback((date: Date) => {
     const dateKey = formatDateKey(date);
     const tasks = completedTasksByDate[dateKey] ?? [];
 
@@ -28,9 +28,9 @@ export function useDaySelection(completedTasks: CompletedTask[], currentYear: nu
       isInYear: date.getFullYear() === currentYear,
       intensity: getIntensityLevel(tasks.length),
     });
-  }
+  }, [completedTasksByDate, currentYear]);
 
-  function moveSelectedDay(dayOffset: number) {
+  const moveSelectedDay = useCallback((dayOffset: number) => {
     if (!selectedDay) {
       return;
     }
@@ -38,9 +38,9 @@ export function useDaySelection(completedTasks: CompletedTask[], currentYear: nu
     const nextDate = new Date(selectedDay.date);
     nextDate.setDate(nextDate.getDate() + dayOffset);
     selectDate(nextDate);
-  }
+  }, [selectDate, selectedDay]);
 
-  function selectDateFromTasks(date: Date, tasks: CompletedTask[]) {
+  const selectDateFromTasks = useCallback((date: Date, tasks: CompletedTask[]) => {
     const tasksByDate = groupCompletedTasksByDate(tasks);
     const dateKey = formatDateKey(date);
     const dayTasks = tasksByDate[dateKey] ?? [];
@@ -53,7 +53,7 @@ export function useDaySelection(completedTasks: CompletedTask[], currentYear: nu
       isInYear: date.getFullYear() === currentYear,
       intensity: getIntensityLevel(dayTasks.length),
     });
-  }
+  }, [currentYear]);
 
   return {
     clearSelectedDay,

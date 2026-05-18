@@ -1,26 +1,76 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { CompletionHeatmap } from './components/CompletionHeatmap';
 import { CsvImport } from './components/CsvImport';
 import { DayDetails } from './components/DayDetails';
+import { ListFilter } from './components/ListFilter';
 import { useDaySelection } from './hooks/useDaySelection';
 import { useTickTickImport } from './hooks/useTickTickImport';
+import {
+  filterTasksByCompletionYear,
+  filterTasksByLists,
+  getCompletionYears,
+  getGroupedListFilterOptions,
+} from './lib/taskFilters';
 
 function App() {
   const currentYear = useMemo(() => new Date().getFullYear(), []);
+  const [selectedYear, setSelectedYear] = useState(currentYear);
+  const [selectedLists, setSelectedLists] = useState<string[]>([]);
   const { completedTasks, importFile, importMessage, importStatus, importSummary } = useTickTickImport();
+  const completionYears = useMemo(() => getCompletionYears(completedTasks, currentYear), [completedTasks, currentYear]);
+  const selectedYearTasks = useMemo(
+    () => filterTasksByCompletionYear(completedTasks, selectedYear),
+    [completedTasks, selectedYear],
+  );
+  const listGroups = useMemo(() => getGroupedListFilterOptions(selectedYearTasks), [selectedYearTasks]);
+  const filteredTasks = useMemo(
+    () => filterTasksByLists(selectedYearTasks, selectedLists),
+    [selectedYearTasks, selectedLists],
+  );
   const { clearSelectedDay, moveSelectedDay, selectedDay, selectDateFromTasks, selectHeatmapDay } = useDaySelection(
-    completedTasks,
-    currentYear,
+    filteredTasks,
+    selectedYear,
   );
 
   function handleFileSelected(file: File) {
     clearSelectedDay();
+    setSelectedYear(currentYear);
+    setSelectedLists([]);
     void importFile(file).then((result) => {
       if (result.succeeded) {
-        selectDateFromTasks(new Date(), result.completedTasks);
+        const currentYearTasks = filterTasksByCompletionYear(result.completedTasks, currentYear);
+        setSelectedLists(
+          getGroupedListFilterOptions(currentYearTasks).flatMap((group) =>
+            group.options.map((option) => option.key),
+          ),
+        );
+        selectDateFromTasks(new Date(), currentYearTasks);
       }
     });
+  }
+
+  function handleSelectedListsChange(nextSelectedLists: string[]) {
+    setSelectedLists(nextSelectedLists);
+
+    if (selectedDay) {
+      selectDateFromTasks(new Date(selectedDay.date), filterTasksByLists(selectedYearTasks, nextSelectedLists));
+    }
+  }
+
+  function handleYearChange(nextYear: number) {
+    const nextYearTasks = filterTasksByCompletionYear(completedTasks, nextYear);
+    const nextSelectedLists = getGroupedListFilterOptions(nextYearTasks).flatMap((group) =>
+      group.options.map((option) => option.key),
+    );
+
+    setSelectedYear(nextYear);
+    setSelectedLists(nextSelectedLists);
+
+    if (selectedDay) {
+      const nextDate = new Date(nextYear, selectedDay.date.getMonth(), selectedDay.date.getDate());
+      selectDateFromTasks(nextDate, nextYearTasks);
+    }
   }
 
   useEffect(() => {
@@ -88,16 +138,41 @@ function App() {
                     : 'Import a CSV to populate the current-year heatmap.'}
                 </p>
               </div>
-              <div className="text-sm font-medium text-stone-500">Current year</div>
+              <div className="text-sm font-medium text-stone-500">{selectedYear}</div>
             </div>
 
             <CompletionHeatmap
-              tasks={completedTasks}
+              tasks={filteredTasks}
               selectedDate={selectedDay?.dateKey}
-              year={currentYear}
+              year={selectedYear}
               onSelectDate={selectHeatmapDay}
             />
+            <div className="mt-4 flex items-center justify-end gap-2 border-t border-stone-200 pt-4">
+              <label htmlFor="heatmap-year" className="text-sm font-medium text-stone-600">
+                Year
+              </label>
+              <select
+                id="heatmap-year"
+                className="rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-1"
+                value={selectedYear}
+                onChange={(event) => handleYearChange(Number(event.target.value))}
+              >
+                {completionYears.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+            </div>
           </section>
+
+          {completedTasks.length > 0 ? (
+            <ListFilter
+              groups={listGroups}
+              selectedLists={selectedLists}
+              onChange={handleSelectedListsChange}
+            />
+          ) : null}
 
           <aside aria-labelledby="details-title" className="rounded-lg border border-stone-200 bg-white p-6">
             <DayDetails

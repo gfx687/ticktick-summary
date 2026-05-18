@@ -1,4 +1,5 @@
 export interface TickTickCsvTaskRow {
+  folderName?: string;
   title: string;
   completedTime: string;
   status?: string;
@@ -13,6 +14,7 @@ export interface CompletedTask {
   completedAt: string;
   completedDate: string;
   originalCompletedTime: string;
+  folderName?: string;
   status?: string;
   listName?: string;
   tags: string[];

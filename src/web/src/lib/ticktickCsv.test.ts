@@ -44,6 +44,7 @@ Plan heatmap,,0,Inbox,,UTC`);
     expect(result.completedTasks).toHaveLength(1);
     expect(result.completedTasks[0]).toMatchObject({
       title: 'Ship v1',
+      folderName: 'Projects',
       listName: 'Launch',
       sourceRowNumber: 5,
     });

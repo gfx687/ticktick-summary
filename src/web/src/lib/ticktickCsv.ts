@@ -11,6 +11,7 @@ import type {
 const REQUIRED_COLUMNS = ['title', 'completed time'] as const;
 
 const COLUMN_NAMES = {
+  folderName: 'folder name',
   title: 'title',
   completedTime: 'completed time',
   status: 'status',
@@ -112,6 +113,7 @@ export function parseTickTickCsv(csv: string): TickTickCsvParseResult {
       completedAt: completedAt.toISOString(),
       completedDate: formatLocalDate(completedAt),
       originalCompletedTime: completedTime,
+      folderName: optionalValue(taskRow.folderName),
       status: optionalValue(taskRow.status),
       listName: optionalValue(taskRow.listName),
       tags: splitTags(taskRow.tags),
@@ -150,6 +152,7 @@ function mapColumns(headerRow: string[]): Map<ColumnName, number> {
 
 function readTaskRow(row: string[], columns: Map<ColumnName, number>): TickTickCsvTaskRow {
   return {
+    folderName: getColumnValue(row, columns, COLUMN_NAMES.folderName),
     title: getColumnValue(row, columns, COLUMN_NAMES.title),
     completedTime: getColumnValue(row, columns, COLUMN_NAMES.completedTime),
     status: getColumnValue(row, columns, COLUMN_NAMES.status),
