@@ -53,15 +53,15 @@ export function getIntensityLevel(count: number): HeatmapIntensity {
     return 0;
   }
 
-  if (count === 1) {
+  if (count <= 2) {
     return 1;
   }
 
-  if (count <= 3) {
+  if (count <= 5) {
     return 2;
   }
 
-  if (count <= 6) {
+  if (count <= 9) {
     return 3;
   }
 

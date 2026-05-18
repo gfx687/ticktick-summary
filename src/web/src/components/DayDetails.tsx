@@ -23,10 +23,10 @@ export function DayDetails({ day, onNextDay, onPreviousDay }: DayDetailsProps) {
   if (!day) {
     return (
       <>
-        <h2 id="details-title" className="text-xl font-semibold text-stone-950">
+        <h2 id="details-title" className="p-6 text-xl font-semibold text-stone-950">
           No day selected
         </h2>
-        <div className="mt-4 rounded-md bg-stone-100 p-4">
+        <div className="mx-6 mb-6 rounded-md bg-stone-100 p-4">
           <p className="text-sm leading-6 text-stone-600">
             Select a heatmap day after importing a CSV to see completed tasks for that date.
           </p>
@@ -43,7 +43,7 @@ export function DayDetails({ day, onNextDay, onPreviousDay }: DayDetailsProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-4">
+      <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-stone-200 bg-white/95 p-6 backdrop-blur">
         <div>
           <h2 id="details-title" className="text-2xl font-semibold text-stone-950">
             {dateFormatter.format(day.date)}
@@ -75,24 +75,24 @@ export function DayDetails({ day, onNextDay, onPreviousDay }: DayDetailsProps) {
       </div>
 
       {day.tasks.length === 0 ? (
-        <div className="rounded-md bg-stone-100 p-3">
+        <div className="mx-6 mb-6 rounded-md bg-stone-100 p-3">
           <p className="text-sm font-medium text-stone-700">No completed tasks</p>
           <p className="mt-1 text-sm leading-5 text-stone-600">
             This date has no completed tasks in the imported CSV.
           </p>
         </div>
       ) : (
-        <ol className="flex flex-col divide-y divide-stone-100 rounded-md border border-stone-200 bg-white">
+        <ol className="mx-6 mb-6 flex flex-col divide-y divide-stone-100 rounded-md border border-stone-200 bg-white">
           {tasks.map((task) => (
-            <li key={task.id} className="flex min-w-0 items-center gap-2 px-3 py-2 text-sm">
-              <span className="shrink-0 text-xs font-medium tabular-nums text-stone-500">
+            <li key={task.id} className="grid grid-cols-[3rem_minmax(0,1fr)_auto] gap-2 px-3 py-2 text-sm">
+              <span className="text-xs font-medium tabular-nums text-stone-500">
                 {timeFormatter.format(new Date(task.completedAt))}
               </span>
-              <span className="min-w-0 flex-1 truncate font-medium text-stone-950" title={task.title}>
+              <span className="min-w-0 whitespace-normal break-words font-medium leading-5 text-stone-950" title={task.title}>
                 {task.title}
               </span>
               {task.listName ? (
-                <span className="max-w-24 shrink-0 truncate text-xs text-stone-500" title={task.listName}>
+                <span className="whitespace-nowrap text-xs text-stone-500" title={task.listName}>
                   {task.listName}
                 </span>
               ) : null}

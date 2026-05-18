@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { CompletionHeatmap } from './components/CompletionHeatmap';
 import { CsvImport } from './components/CsvImport';
@@ -15,6 +15,7 @@ import {
 
 function App() {
   const currentYear = useMemo(() => new Date().getFullYear(), []);
+  const detailsRef = useRef<HTMLElement | null>(null);
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const [selectedLists, setSelectedLists] = useState<string[]>([]);
   const { completedTasks, importFile, importMessage, importStatus, importSummary } = useTickTickImport();
@@ -100,6 +101,17 @@ function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [moveSelectedDay, selectedDay]);
 
+  useEffect(() => {
+    if (!selectedDay) {
+      return;
+    }
+
+    detailsRef.current?.scrollIntoView({
+      block: 'start',
+      behavior: 'smooth',
+    });
+  }, [selectedDay?.dateKey]);
+
   return (
     <main className="min-h-screen bg-stone-50 text-stone-950">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
@@ -174,7 +186,11 @@ function App() {
             />
           ) : null}
 
-          <aside aria-labelledby="details-title" className="rounded-lg border border-stone-200 bg-white p-6">
+          <aside
+            ref={detailsRef}
+            aria-labelledby="details-title"
+            className="rounded-lg border border-stone-200 bg-white"
+          >
             <DayDetails
               day={selectedDay}
               onNextDay={() => moveSelectedDay(1)}

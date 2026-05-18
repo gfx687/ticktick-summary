@@ -46,7 +46,7 @@ describe('heatmap utilities', () => {
 
     expect(day).toMatchObject({
       count: 2,
-      intensity: 2,
+      intensity: 1,
       tasks,
       isInYear: true,
     });
@@ -60,7 +60,7 @@ describe('heatmap utilities', () => {
   });
 
   it('buckets completion counts into intensity levels', () => {
-    expect([0, 1, 2, 3, 4, 6, 7, 12].map(getIntensityLevel)).toEqual([0, 1, 2, 2, 3, 3, 4, 4]);
+    expect([0, 1, 2, 3, 5, 6, 9, 10, 12].map(getIntensityLevel)).toEqual([0, 1, 1, 2, 2, 3, 3, 4, 4]);
   });
 
   it('formats dates as local YYYY-MM-DD keys', () => {
