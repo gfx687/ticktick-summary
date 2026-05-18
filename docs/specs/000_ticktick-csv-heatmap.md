@@ -8,7 +8,7 @@ status: in_progress
 ## Problem
 
 TickTick users can export task history, but the export is not easy to scan for completion patterns over time. The first version should let a user load a TickTick CSV export and visually explore completed-task history as a GitHub-style contribution heatmap.
-
+docs
 ## Goals
 
 - Let the user import a TickTick CSV export directly in the browser.

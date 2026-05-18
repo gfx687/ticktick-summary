@@ -1,7 +1,7 @@
 ---
 creation_date: 2026-05-18
-resolution_date: null
-status: backlog
+resolution_date: 2026-05-18
+status: completed
 ---
 
 # Wire Import States and Verification
@@ -10,7 +10,9 @@ status: backlog
 
 Spec: [TickTick CSV Completion Heatmap](../specs/000_ticktick-csv-heatmap.md)
 
-The app needs to feel complete as a v1 workflow: import CSV, parse locally, visualize completions, inspect days, and recover from errors.
+The app needs to support the core v1 import workflow: import CSV, parse locally, visualize completions, and recover from errors.
+
+Detailed per-day task lists are tracked separately in [Show Day Task Details](003_show-day-task-details.md).
 
 ## Task
 
@@ -19,7 +21,7 @@ The app needs to feel complete as a v1 workflow: import CSV, parse locally, visu
 - Show loading, success, empty-data, and parse-error UI states.
 - Add a small anonymized sample CSV fixture for manual and automated verification.
 - Use real backups from ignored `.tempfiles/` only for local manual checks, not committed fixtures.
-- Verify the v1 acceptance criteria end to end.
+- Verify the import and heatmap acceptance criteria end to end.
 - Update README with local development and CSV import expectations.
 
 ## Acceptance Criteria
@@ -27,7 +29,7 @@ The app needs to feel complete as a v1 workflow: import CSV, parse locally, visu
 - Before import, the app presents a clear CSV import flow.
 - While parsing, the app shows a processing state.
 - Parse errors are visible and allow importing another file.
-- Valid imports display summary information, the heatmap, and day task details.
+- Valid imports display summary information and populate the heatmap.
 - Real backup files are not committed to the repository.
 - README documents how to run the app and what CSV fields v1 expects.
 - The implementation is verified with the available automated checks and at least one manual sample CSV import.

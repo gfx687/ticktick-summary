@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { parseTickTickCsv } from './ticktickCsv';
+import sampleTickTickExport from '../fixtures/sample-ticktick-export.csv?raw';
 
 describe('parseTickTickCsv', () => {
   it('normalizes completed TickTick rows', () => {
@@ -120,6 +121,20 @@ Offset task,2026-01-01T01:30:00+0200`);
       skippedRows: [],
       errors: [],
     });
+  });
+
+  it('parses the anonymized sample TickTick export fixture', () => {
+    const result = parseTickTickCsv(sampleTickTickExport);
+
+    expect(result.errors).toEqual([]);
+    expect(result.completedTasks).toHaveLength(3);
+    expect(result.skippedRows).toEqual([
+      {
+        rowNumber: 8,
+        reason: 'missing_completed_time',
+        title: 'Incomplete task',
+      },
+    ]);
   });
 });
 

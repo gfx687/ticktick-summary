@@ -1,0 +1,11 @@
+"Date: 2026-05-18+0000"
+"Version: 7.2"
+"Status:
+0 Normal
+1 Completed
+2 Archived"
+"Folder Name","List Name","Title","Kind","Tags","Content","Is Check list","Start Date","Due Date","Reminder","Repeat","Priority","Status","Created Time","Completed Time","Order","Timezone","Is All Day","Is Floating","Column Name","Column Order","View Mode","taskId","parentId","projectKind"
+"Projects","Personal","Write parser tests","TEXT","dev,summary","","N","","","","","0","2","2026-05-01T10:00:00+0000","2026-05-03T14:30:00+0000","0","UTC","false","false","Not Sectioned","0","list","sample-1","","TASK"
+"Projects","Personal","Import CSV fixture","TEXT","dev","","N","","","","","0","2","2026-05-01T11:00:00+0000","2026-05-03T16:15:00+0000","0","UTC","false","false","Not Sectioned","0","list","sample-2","","TASK"
+"Projects","Work","Review heatmap rendering","TEXT","review","","N","","","","","0","2","2026-05-02T09:00:00+0000","2026-05-04T09:45:00+0000","0","UTC","false","false","Not Sectioned","0","list","sample-3","","TASK"
+"Projects","Personal","Incomplete task","TEXT","","","N","","","","","0","0","2026-05-02T09:30:00+0000","","0","UTC","false","false","Not Sectioned","0","list","sample-4","","TASK"
