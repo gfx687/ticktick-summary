@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import { CompletionHeatmap } from './components/CompletionHeatmap';
 import { CsvImport } from './components/CsvImport';
@@ -23,6 +23,33 @@ function App() {
     });
   }
 
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      const isFormField =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement;
+
+      if (!selectedDay || isFormField) {
+        return;
+      }
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        moveSelectedDay(-1);
+      }
+
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveSelectedDay(1);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [moveSelectedDay, selectedDay]);
+
   return (
     <main className="min-h-screen bg-stone-50 text-stone-950">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
@@ -41,43 +68,38 @@ function App() {
           </p>
         </header>
 
-        <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div className="flex min-h-[540px] flex-col gap-6">
-            <CsvImport
-              importMessage={importMessage}
-              importStatus={importStatus}
-              importSummary={importSummary}
-              onFileSelected={handleFileSelected}
-            />
+        <section className="flex flex-col gap-6">
+          <CsvImport
+            importMessage={importMessage}
+            importStatus={importStatus}
+            importSummary={importSummary}
+            onFileSelected={handleFileSelected}
+          />
 
-            <section aria-labelledby="heatmap-title" className="rounded-lg border border-stone-200 bg-white p-6">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <h2 id="heatmap-title" className="text-base font-semibold text-stone-950">
-                    Completion heatmap
-                  </h2>
-                  <p className="mt-1 text-sm text-stone-600">
-                    {completedTasks.length > 0
-                      ? 'Imported completions are grouped by local completion date.'
-                      : 'Import a CSV to populate the current-year heatmap.'}
-                  </p>
-                </div>
-                <div className="text-sm font-medium text-stone-500">Current year</div>
+          <section aria-labelledby="heatmap-title" className="rounded-lg border border-stone-200 bg-white p-6">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2 id="heatmap-title" className="text-base font-semibold text-stone-950">
+                  Completion heatmap
+                </h2>
+                <p className="mt-1 text-sm text-stone-600">
+                  {completedTasks.length > 0
+                    ? 'Imported completions are grouped by local completion date.'
+                    : 'Import a CSV to populate the current-year heatmap.'}
+                </p>
               </div>
+              <div className="text-sm font-medium text-stone-500">Current year</div>
+            </div>
 
-              <CompletionHeatmap
-                tasks={completedTasks}
-                selectedDate={selectedDay?.dateKey}
-                year={currentYear}
-                onSelectDate={selectHeatmapDay}
-              />
-            </section>
-          </div>
+            <CompletionHeatmap
+              tasks={completedTasks}
+              selectedDate={selectedDay?.dateKey}
+              year={currentYear}
+              onSelectDate={selectHeatmapDay}
+            />
+          </section>
 
           <aside aria-labelledby="details-title" className="rounded-lg border border-stone-200 bg-white p-6">
-            <h2 id="details-title" className="text-base font-semibold text-stone-950">
-              Day details
-            </h2>
             <DayDetails
               day={selectedDay}
               onNextDay={() => moveSelectedDay(1)}
