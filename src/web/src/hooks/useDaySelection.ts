@@ -40,10 +40,26 @@ export function useDaySelection(completedTasks: CompletedTask[], currentYear: nu
     selectDate(nextDate);
   }
 
+  function selectDateFromTasks(date: Date, tasks: CompletedTask[]) {
+    const tasksByDate = groupCompletedTasksByDate(tasks);
+    const dateKey = formatDateKey(date);
+    const dayTasks = tasksByDate[dateKey] ?? [];
+
+    setSelectedDay({
+      date,
+      dateKey,
+      count: dayTasks.length,
+      tasks: dayTasks,
+      isInYear: date.getFullYear() === currentYear,
+      intensity: getIntensityLevel(dayTasks.length),
+    });
+  }
+
   return {
     clearSelectedDay,
     moveSelectedDay,
     selectedDay,
+    selectDateFromTasks,
     selectHeatmapDay: setSelectedDay,
   };
 }

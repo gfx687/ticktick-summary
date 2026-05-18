@@ -9,14 +9,18 @@ import { useTickTickImport } from './hooks/useTickTickImport';
 function App() {
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const { completedTasks, importFile, importMessage, importStatus, importSummary } = useTickTickImport();
-  const { clearSelectedDay, moveSelectedDay, selectedDay, selectHeatmapDay } = useDaySelection(
+  const { clearSelectedDay, moveSelectedDay, selectedDay, selectDateFromTasks, selectHeatmapDay } = useDaySelection(
     completedTasks,
     currentYear,
   );
 
   function handleFileSelected(file: File) {
     clearSelectedDay();
-    void importFile(file);
+    void importFile(file).then((result) => {
+      if (result.succeeded) {
+        selectDateFromTasks(new Date(), result.completedTasks);
+      }
+    });
   }
 
   return (

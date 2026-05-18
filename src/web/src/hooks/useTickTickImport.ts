@@ -12,6 +12,11 @@ export interface ImportSummary {
   errors: TickTickParseError[];
 }
 
+interface ImportFileResult {
+  completedTasks: CompletedTask[];
+  succeeded: boolean;
+}
+
 export function useTickTickImport() {
   const [completedTasks, setCompletedTasks] = useState<CompletedTask[]>([]);
   const [importStatus, setImportStatus] = useState<ImportStatus>('idle');
@@ -37,7 +42,7 @@ export function useTickTickImport() {
     return 'Choose or drop a TickTick CSV backup export.';
   }, [importStatus, importSummary]);
 
-  async function importFile(file: File) {
+  async function importFile(file: File): Promise<ImportFileResult> {
     setImportStatus('parsing');
     setImportSummary(null);
     setCompletedTasks([]);
@@ -56,11 +61,18 @@ export function useTickTickImport() {
 
       if (result.errors.length > 0) {
         setImportStatus('error');
-        return;
+        return {
+          completedTasks: [],
+          succeeded: false,
+        };
       }
 
       setCompletedTasks(result.completedTasks);
       setImportStatus('success');
+      return {
+        completedTasks: result.completedTasks,
+        succeeded: true,
+      };
     } catch {
       setImportSummary({
         fileName: file.name,
@@ -74,6 +86,10 @@ export function useTickTickImport() {
         ],
       });
       setImportStatus('error');
+      return {
+        completedTasks: [],
+        succeeded: false,
+      };
     }
   }
 
