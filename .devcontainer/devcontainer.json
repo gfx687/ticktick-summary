@@ -4,23 +4,23 @@
     "dockerfile": "Dockerfile",
     "context": ".."
   },
-  "workspaceFolder": "/workspace/ticktick-summary",
-  "forwardPorts": [5173],
-  "portsAttributes": {
-    "5173": {
-      "label": "Vite dev server",
-      "onAutoForward": "notify"
-    }
-  },
-  "postCreateCommand": "cd src/web && npm install",
+  "postCreateCommand": "npm --prefix src/web install",
   "remoteUser": "node",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [
+    5173
+  ],
   "customizations": {
     "vscode": {
       "extensions": [
+        "openai.chatgpt",
         "bradlc.vscode-tailwindcss",
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode"
       ]
     }
-  }
+  },
+  "mounts": [
+    "source=codex-config-${devcontainerId},target=/home/node/.codex,type=volume"
+  ]
 }

@@ -40,14 +40,18 @@ TickTick users can export task history, but the export is not easy to scan for c
 
 ### TickTick CSV Fields
 
-- The app should support the standard TickTick CSV export fields needed to identify:
-  - task title
-  - completion status or completed date
-  - completed date
-  - optional project/list name
-  - optional tags
+- The app must support TickTick backup CSV files with metadata lines before the task table header.
+- The app must detect the task table header row before parsing task records.
+- The app should support these TickTick CSV export fields:
+  - `Title` for task title
+  - `Completed Time` for completed date and time
+  - `Status` for task status, when useful
+  - `List Name` for project/list name
+  - `Tags` for tags
+  - `Timezone` for the task timezone metadata
 - Field names should be matched case-insensitively where practical.
 - If TickTick CSV column names vary, the first version may support a documented expected column set and report unsupported exports clearly.
+- Completion timestamps with timezone offsets must be converted to the user's local frontend date/time before grouping and display.
 
 ### Heatmap
 
@@ -55,7 +59,8 @@ TickTick users can export task history, but the export is not easy to scan for c
 - Each day cell must represent the number of tasks completed on that date.
 - Cell intensity must increase as the completed-task count increases.
 - The heatmap must include enough context for the user to understand dates, such as month labels and weekday alignment.
-- The default visible range should cover the latest 12 months represented by the imported data.
+- The default visible range must cover the current calendar year in the user's local time.
+- Heatmap weeks must start on Monday.
 - Days with zero completed tasks must be visually distinct from days with one or more completed tasks.
 
 ### Day Selection
@@ -78,6 +83,7 @@ TickTick users can export task history, but the export is not easy to scan for c
 - Use Vite for the application build setup.
 - Use React for UI components and state management.
 - Use Tailwind CSS for styling.
+- Use a well-tested browser CSV parser instead of custom low-level CSV parsing.
 - Keep the frontend app and frontend tooling under `src/web/`.
 - Do not use SSR.
 - Do not require a backend service for v1.
@@ -93,7 +99,7 @@ TickTick users can export task history, but the export is not easy to scan for c
 
 ## Acceptance Criteria
 
-- Given a valid TickTick CSV export containing completed tasks, when the user imports it, then the app displays a heatmap with daily completion counts.
+- Given a valid TickTick CSV export containing completed tasks, when the user imports it, then the app displays a current-year heatmap with daily completion counts.
 - Given the heatmap is displayed, when the user clicks a day with completed tasks, then the app displays the task titles completed on that day.
 - Given the heatmap is displayed, when the user clicks a day with no completed tasks, then the app displays that date with a zero-task empty state.
 - Given a CSV contains tasks without completed dates, when imported, then those tasks are excluded from heatmap counts.
@@ -104,7 +110,5 @@ TickTick users can export task history, but the export is not easy to scan for c
 
 ## Open Questions
 
-- What exact column names does the TickTick CSV export use for task title, status, completed date, list/project, and tags?
-- Should the heatmap calendar weeks start on Sunday or Monday?
-- Should the date range always be the latest 12 months in the data, the current calendar year, or a user-selectable range?
-- Should task completion dates be interpreted in the user's local timezone or exactly as represented in the CSV?
+- Should v1 expose a control to switch away from the current-year heatmap range?
+- Should the task details list include `Content`, or only title, list name, tags, and completion time?

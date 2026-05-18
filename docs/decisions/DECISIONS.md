@@ -31,3 +31,4 @@ Proposed | Accepted | Superseded
 | ---- | -------- | ------ |
 | [001_frontend-source-layout.md](001_frontend-source-layout.md) | Frontend Source Layout | Accepted |
 | [002_devcontainer-development-environment.md](002_devcontainer-development-environment.md) | Devcontainer Development Environment | Accepted |
+| [003_browser-csv-parser.md](003_browser-csv-parser.md) | Browser CSV Parser | Accepted |
