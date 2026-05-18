@@ -29,3 +29,4 @@ Proposed | Accepted | Superseded
 
 | File | Decision | Status |
 | ---- | -------- | ------ |
+| [001_frontend-source-layout.md](001_frontend-source-layout.md) | Frontend Source Layout | Accepted |
