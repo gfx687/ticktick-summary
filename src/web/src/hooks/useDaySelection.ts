@@ -6,6 +6,7 @@ import {
   groupCompletedTasksByDate,
   type HeatmapDay,
 } from '../lib/heatmap';
+import { getNavigatedDate } from '../lib/dayNavigation';
 import type { CompletedTask } from '../types/ticktick';
 
 export function useDaySelection(completedTasks: CompletedTask[], currentYear: number) {
@@ -35,10 +36,9 @@ export function useDaySelection(completedTasks: CompletedTask[], currentYear: nu
       return;
     }
 
-    const nextDate = new Date(selectedDay.date);
-    nextDate.setDate(nextDate.getDate() + dayOffset);
+    const nextDate = getNavigatedDate(selectedDay.date, Object.keys(completedTasksByDate), dayOffset, currentYear);
     selectDate(nextDate);
-  }, [selectDate, selectedDay]);
+  }, [completedTasksByDate, currentYear, selectDate, selectedDay]);
 
   const selectDateFromTasks = useCallback((date: Date, tasks: CompletedTask[]) => {
     const tasksByDate = groupCompletedTasksByDate(tasks);

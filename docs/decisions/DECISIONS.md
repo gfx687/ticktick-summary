@@ -35,3 +35,4 @@ Proposed | Accepted | Superseded
 | [002_devcontainer-development-environment.md](002_devcontainer-development-environment.md) | Devcontainer Development Environment | Accepted |
 | [003_browser-csv-parser.md](003_browser-csv-parser.md) | Browser CSV Parser | Accepted |
 | [004_ignore-checklist-items-in-daily-view.md](004_ignore-checklist-items-in-daily-view.md) | Ignore Checklist Items in Daily View | Accepted |
+| [005_exclude-tags-from-daily-view.md](005_exclude-tags-from-daily-view.md) | Exclude Tags From Daily View | Accepted |

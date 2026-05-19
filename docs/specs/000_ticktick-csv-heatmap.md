@@ -1,6 +1,6 @@
 ---
 creation_date: 2026-05-18
-status: in_progress
+status: completed
 ---
 
 # TickTick CSV Completion Heatmap
@@ -8,7 +8,7 @@ status: in_progress
 ## Problem
 
 TickTick users can export task history, but the export is not easy to scan for completion patterns over time. The first version should let a user load a TickTick CSV export and visually explore completed-task history as a GitHub-style contribution heatmap.
-docs
+
 ## Goals
 
 - Let the user import a TickTick CSV export directly in the browser.
@@ -47,8 +47,10 @@ docs
   - `Completed Time` for completed date and time
   - `Status` for task status, when useful
   - `List Name` for project/list name
-  - `Tags` for tags
+  - `Tags` for tags, when useful
   - `Timezone` for the task timezone metadata
+- Tags are supported as import data but deliberately excluded from daily task rows for the current use cases; see [Exclude Tags From Daily View](../decisions/005_exclude-tags-from-daily-view.md).
+- TickTick task content/checklist items are deliberately excluded from daily task rows; see [Ignore Checklist Items in Daily View](../decisions/004_ignore-checklist-items-in-daily-view.md).
 - Field names should be matched case-insensitively where practical.
 - If TickTick CSV column names vary, the first version may support a documented expected column set and report unsupported exports clearly.
 - Completion timestamps with timezone offsets must be converted to the user's local frontend date/time before grouping and display.
@@ -68,7 +70,7 @@ docs
 - Clicking a day cell must select that day.
 - The selected day must be visually indicated.
 - The app must show the selected date, completed-task count, and list of task titles completed on that date.
-- If available, each task row should show secondary metadata such as project/list name and tags.
+- If available, each task row should show useful secondary metadata such as project/list name. Tags are intentionally not shown per [Exclude Tags From Daily View](../decisions/005_exclude-tags-from-daily-view.md).
 - Clicking a day with zero completed tasks must show an empty-state message for that day.
 
 ### UI States
@@ -107,8 +109,3 @@ docs
 - Given the imported CSV has no completed tasks, then the app shows an empty heatmap state and does not crash.
 - Given the app is loaded, then it runs fully in the browser without authentication, API keys, SSR, or backend calls.
 - Given a developer opens the repository in its devcontainer, then the frontend development commands can be run from inside the container.
-
-## Open Questions
-
-- Should v1 expose a control to switch away from the current-year heatmap range?
-- Should the task details list include `Content`, or only title, list name, tags, and completion time?

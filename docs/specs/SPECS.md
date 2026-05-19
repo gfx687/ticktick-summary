@@ -38,4 +38,4 @@ status: backlog
 
 | File | Feature | Status |
 | ---- | ------- | ------ |
-| [000_ticktick-csv-heatmap.md](000_ticktick-csv-heatmap.md) | TickTick CSV Completion Heatmap | in_progress |
+| [000_ticktick-csv-heatmap.md](000_ticktick-csv-heatmap.md) | TickTick CSV Completion Heatmap | completed |

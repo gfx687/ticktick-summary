@@ -61,7 +61,7 @@ export function CompletionHeatmap({
         </div>
       </div>
 
-      <div className="overflow-x-auto pb-6">
+      <div className="overflow-x-auto pb-6 pr-2">
         <div
           className="grid min-w-[760px] gap-x-2"
           style={{ gridTemplateColumns: '2rem 1fr' }}
