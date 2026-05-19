@@ -1,6 +1,13 @@
 # TickTick Summary
 
-TickTick task manager's completion history explorer, featuring GitHub-like heatmap
+TickTick Summary is a local completion-history explorer for TickTick backup exports.
+
+The app imports a TickTick CSV backup in the browser and turns completed tasks into a
+GitHub-style daily heatmap. Selecting a day shows the completed tasks behind that
+date, including task titles, list metadata, completion times, and subtasks.
+
+The app gets all information from the CSV file selected by the user. It does not use
+the TickTick API, require a TickTick login, or upload the backup to a server.
 
 ## Development
 
@@ -18,24 +25,3 @@ Useful checks:
 npm run test
 npm run build
 ```
-
-## CSV import
-
-The app imports TickTick CSV backup exports directly in the browser. CSV contents are kept in
-browser memory only and are not sent to a backend.
-
-Expected v1 fields:
-
-- `Title`
-- `Completed Time`
-- `Status`
-- `List Name`
-- `Tags`
-- `Timezone`
-
-TickTick backup metadata lines before the task table are supported. Rows without `Completed Time`
-are skipped, and completed timestamps with timezone offsets are converted to the browser's local
-date before heatmap grouping.
-
-An anonymized sample export is available at `src/web/src/fixtures/sample-ticktick-export.csv`.
-Real personal backups should stay in `.tempfiles/`, which is ignored by git.
