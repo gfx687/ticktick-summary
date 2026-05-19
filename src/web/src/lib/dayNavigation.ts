@@ -19,7 +19,7 @@ export function getNavigatedDate(
   const targetDateKey =
     direction > 0
       ? sortedDateKeys.find((dateKey) => dateKey > currentDateKey)
-      : sortedDateKeys.findLast((dateKey) => dateKey < currentDateKey);
+      : findPreviousDateKey(sortedDateKeys, currentDateKey);
 
   if (targetDateKey) {
     return parseDateKey(targetDateKey);
@@ -46,4 +46,16 @@ function formatDateKey(date: Date): string {
 function parseDateKey(dateKey: string): Date {
   const [year = '0', month = '1', day = '1'] = dateKey.split('-');
   return new Date(Number(year), Number(month) - 1, Number(day));
+}
+
+function findPreviousDateKey(sortedDateKeys: string[], currentDateKey: string): string | undefined {
+  for (let index = sortedDateKeys.length - 1; index >= 0; index -= 1) {
+    const dateKey = sortedDateKeys[index];
+
+    if (dateKey && dateKey < currentDateKey) {
+      return dateKey;
+    }
+  }
+
+  return undefined;
 }
