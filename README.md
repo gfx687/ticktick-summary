@@ -1,6 +1,6 @@
 # TickTick Summary
 
-TickTick task manager's summary in the form of GitHub's heat map chart.
+TickTick task manager's completion history explorer, featuring GitHub-like heatmap
 
 ## Development
 

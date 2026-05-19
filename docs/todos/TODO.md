@@ -39,5 +39,5 @@ status: backlog
 | [003_show-day-task-details.md](003_show-day-task-details.md) | Show Day Task Details | completed | 2026-05-18 | 2026-05-18 |
 | [004_wire-import-states-and-verification.md](004_wire-import-states-and-verification.md) | Wire Import States and Verification | completed | 2026-05-18 | 2026-05-18 |
 | [005_filter-by-lists.md](005_filter-by-lists.md) | Filter by Lists | completed | 2026-05-18 | 2026-05-18 |
-| [006_show-subtasks-and-checklists-in-daily-view.md](006_show-subtasks-and-checklists-in-daily-view.md) | Show Subtasks and Checklists in Daily View | backlog | 2026-05-18 | null |
-| [007_dockerize-app.md](007_dockerize-app.md) | Dockerize App | backlog | 2026-05-18 | null |
+| [006_show-subtasks-and-checklists-in-daily-view.md](006_show-subtasks-and-checklists-in-daily-view.md) | Show Subtasks and Checklists in Daily View | completed | 2026-05-18 | 2026-05-19 |
+| [007_deploy-to-cloudflare-pages.md](007_deploy-to-cloudflare-pages.md) | Deploy to Cloudflare Pages | backlog | 2026-05-18 | null |

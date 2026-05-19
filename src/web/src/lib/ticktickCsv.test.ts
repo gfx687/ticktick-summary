@@ -114,6 +114,32 @@ Offset task,2026-01-01T01:30:00+0200`);
     });
   });
 
+  it('retains TickTick structural fields and parent metadata without modeling checklist items', () => {
+    const result = parseTickTickCsv(`"Folder Name","List Name","Title","Kind","Tags","Content","Is Check list","Status","Completed Time","Timezone","taskId","parentId"
+"Projects","Launch","Parent task","TEXT","","","N","0","","UTC","parent-1",""
+"Projects","Launch","Child task","TEXT","","","N","2","2026-05-18T09:15:00+0000","UTC","child-1","parent-1"
+"Projects","Launch","Checklist task","CHECKLIST","","▫first item
+▪second item
+plain note","Y","2","2026-05-18T10:15:00+0000","UTC","check-1",""`);
+
+    expect(result.errors).toEqual([]);
+    expect(result.completedTasks).toHaveLength(2);
+    expect(result.completedTasks[0]).toMatchObject({
+      title: 'Child task',
+      kind: 'TEXT',
+      sourceTaskId: 'child-1',
+      parentId: 'parent-1',
+      parentTitle: 'Parent task',
+    });
+    expect(result.completedTasks[1]).toMatchObject({
+      title: 'Checklist task',
+      kind: 'CHECKLIST',
+      sourceTaskId: 'check-1',
+    });
+    expect(result.completedTasks[1]).not.toHaveProperty('checklistItems');
+    expect(result.completedTasks[1]).not.toHaveProperty('content');
+  });
+
   it('returns an empty task set for an empty valid TickTick table', () => {
     const result = parseTickTickCsv('Title,Completed Time,Status,List Name,Tags,Timezone');
 

@@ -1,16 +1,20 @@
 export interface TickTickCsvTaskRow {
   folderName?: string;
   title: string;
+  kind?: string;
   completedTime: string;
   status?: string;
   listName?: string;
   tags?: string;
   timezone?: string;
+  taskId?: string;
+  parentId?: string;
 }
 
 export interface CompletedTask {
   id: string;
   title: string;
+  kind?: string;
   completedAt: string;
   completedDate: string;
   originalCompletedTime: string;
@@ -19,6 +23,9 @@ export interface CompletedTask {
   listName?: string;
   tags: string[];
   timezone?: string;
+  sourceTaskId?: string;
+  parentId?: string;
+  parentTitle?: string;
   sourceRowNumber: number;
 }
 

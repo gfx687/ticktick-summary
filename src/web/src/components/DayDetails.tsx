@@ -1,4 +1,5 @@
 import type { HeatmapDay } from '../lib/heatmap';
+import { buildDayTaskRows } from '../lib/dayTaskList';
 
 interface DayDetailsProps {
   day: HeatmapDay | null;
@@ -36,10 +37,7 @@ export function DayDetails({ day, onNextDay, onPreviousDay }: DayDetailsProps) {
   }
 
   const taskLabel = day.count === 1 ? 'task' : 'tasks';
-  const tasks = [...day.tasks].sort(
-    (firstTask, secondTask) =>
-      new Date(firstTask.completedAt).getTime() - new Date(secondTask.completedAt).getTime(),
-  );
+  const taskRows = buildDayTaskRows(day.tasks);
 
   return (
     <div className="flex flex-col gap-4">
@@ -83,14 +81,29 @@ export function DayDetails({ day, onNextDay, onPreviousDay }: DayDetailsProps) {
         </div>
       ) : (
         <ol className="mx-6 mb-6 flex flex-col divide-y divide-stone-100 rounded-md border border-stone-200 bg-white">
-          {tasks.map((task) => (
+          {taskRows.map(({ depth, parentTitle, parentVisible, task, treePrefix }) => (
             <li key={task.id} className="grid grid-cols-[3rem_minmax(0,1fr)_auto] gap-2 px-3 py-2 text-sm">
               <span className="text-xs font-medium tabular-nums text-stone-500">
                 {timeFormatter.format(new Date(task.completedAt))}
               </span>
-              <span className="min-w-0 whitespace-normal break-words font-medium leading-5 text-stone-950" title={task.title}>
-                {task.title}
-              </span>
+              <div className="min-w-0" style={{ paddingLeft: depth > 0 ? `${depth * 1.25}rem` : undefined }}>
+                <div className="flex min-w-0 items-baseline gap-2">
+                  {treePrefix ? (
+                    <span className="shrink-0 font-mono text-xs font-semibold text-stone-400" aria-hidden="true">
+                      {treePrefix}
+                    </span>
+                  ) : null}
+                  <span
+                    className="min-w-0 whitespace-normal break-words font-medium leading-5 text-stone-950"
+                    title={task.title}
+                  >
+                    {task.title}
+                  </span>
+                </div>
+                {parentTitle && !parentVisible ? (
+                  <p className="mt-1 break-words text-xs leading-4 text-stone-500">Parent: {parentTitle}</p>
+                ) : null}
+              </div>
               {task.listName ? (
                 <span className="whitespace-nowrap text-xs text-stone-500" title={task.listName}>
                   {task.listName}

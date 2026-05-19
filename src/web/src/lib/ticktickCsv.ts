@@ -13,14 +13,25 @@ const REQUIRED_COLUMNS = ['title', 'completed time'] as const;
 const COLUMN_NAMES = {
   folderName: 'folder name',
   title: 'title',
+  kind: 'kind',
   completedTime: 'completed time',
   status: 'status',
   listName: 'list name',
   tags: 'tags',
   timezone: 'timezone',
+  taskId: 'taskid',
+  parentId: 'parentid',
 } as const;
 
 type ColumnName = (typeof COLUMN_NAMES)[keyof typeof COLUMN_NAMES];
+
+interface ParsedTaskRow {
+  rowNumber: number;
+  taskRow: TickTickCsvTaskRow;
+  title: string;
+  completedTime: string;
+  completedAt: Date | null;
+}
 
 export function parseTickTickCsv(csv: string): TickTickCsvParseResult {
   const parsed = Papa.parse<string[]>(stripBom(csv), {
@@ -72,7 +83,7 @@ export function parseTickTickCsv(csv: string): TickTickCsvParseResult {
     };
   }
 
-  const completedTasks: CompletedTask[] = [];
+  const taskRows: ParsedTaskRow[] = [];
   const skippedRows: TickTickSkippedRow[] = [];
 
   rows.slice(headerRowIndex + 1).forEach((row, index) => {
@@ -86,6 +97,15 @@ export function parseTickTickCsv(csv: string): TickTickCsvParseResult {
     const taskRow = readTaskRow(row, columns);
     const title = taskRow.title.trim();
     const completedTime = taskRow.completedTime.trim();
+    const completedAt = completedTime ? parseTickTickTimestamp(completedTime) : null;
+
+    taskRows.push({
+      rowNumber,
+      taskRow,
+      title,
+      completedTime,
+      completedAt,
+    });
 
     if (!completedTime) {
       skippedRows.push({
@@ -96,31 +116,28 @@ export function parseTickTickCsv(csv: string): TickTickCsvParseResult {
       return;
     }
 
-    const completedAt = parseTickTickTimestamp(completedTime);
-
     if (!completedAt) {
       skippedRows.push({
         rowNumber,
         reason: 'invalid_completed_time',
         title: optionalValue(title),
       });
-      return;
+    }
+  });
+
+  const taskRowsByTaskId = taskRows.reduce<Map<string, ParsedTaskRow>>((rowsByTaskId, parsedRow) => {
+    const taskId = optionalValue(parsedRow.taskRow.taskId);
+
+    if (taskId && !rowsByTaskId.has(taskId)) {
+      rowsByTaskId.set(taskId, parsedRow);
     }
 
-    completedTasks.push({
-      id: makeTaskId(rowNumber, title, completedAt),
-      title: title || 'Untitled task',
-      completedAt: completedAt.toISOString(),
-      completedDate: formatLocalDate(completedAt),
-      originalCompletedTime: completedTime,
-      folderName: optionalValue(taskRow.folderName),
-      status: optionalValue(taskRow.status),
-      listName: optionalValue(taskRow.listName),
-      tags: splitTags(taskRow.tags),
-      timezone: optionalValue(taskRow.timezone),
-      sourceRowNumber: rowNumber,
-    });
-  });
+    return rowsByTaskId;
+  }, new Map());
+
+  const completedTasks = taskRows
+    .filter((parsedRow): parsedRow is ParsedTaskRow & { completedAt: Date } => Boolean(parsedRow.completedAt))
+    .map((parsedRow) => toCompletedTask(parsedRow, taskRowsByTaskId));
 
   return {
     completedTasks,
@@ -154,11 +171,43 @@ function readTaskRow(row: string[], columns: Map<ColumnName, number>): TickTickC
   return {
     folderName: getColumnValue(row, columns, COLUMN_NAMES.folderName),
     title: getColumnValue(row, columns, COLUMN_NAMES.title),
+    kind: getColumnValue(row, columns, COLUMN_NAMES.kind),
     completedTime: getColumnValue(row, columns, COLUMN_NAMES.completedTime),
     status: getColumnValue(row, columns, COLUMN_NAMES.status),
     listName: getColumnValue(row, columns, COLUMN_NAMES.listName),
     tags: getColumnValue(row, columns, COLUMN_NAMES.tags),
     timezone: getColumnValue(row, columns, COLUMN_NAMES.timezone),
+    taskId: getColumnValue(row, columns, COLUMN_NAMES.taskId),
+    parentId: getColumnValue(row, columns, COLUMN_NAMES.parentId),
+  };
+}
+
+function toCompletedTask(
+  parsedRow: ParsedTaskRow & { completedAt: Date },
+  taskRowsByTaskId: Map<string, ParsedTaskRow>,
+): CompletedTask {
+  const { completedAt, completedTime, rowNumber, taskRow, title } = parsedRow;
+  const kind = optionalValue(taskRow.kind);
+  const sourceTaskId = optionalValue(taskRow.taskId);
+  const parentId = optionalValue(taskRow.parentId);
+  const parentRow = parentId ? taskRowsByTaskId.get(parentId) : undefined;
+
+  return {
+    id: makeTaskId(rowNumber, title, completedAt),
+    title: title || 'Untitled task',
+    kind,
+    completedAt: completedAt.toISOString(),
+    completedDate: formatLocalDate(completedAt),
+    originalCompletedTime: completedTime,
+    folderName: optionalValue(taskRow.folderName),
+    status: optionalValue(taskRow.status),
+    listName: optionalValue(taskRow.listName),
+    tags: splitTags(taskRow.tags),
+    timezone: optionalValue(taskRow.timezone),
+    sourceTaskId,
+    parentId,
+    parentTitle: optionalValue(parentRow?.title),
+    sourceRowNumber: rowNumber,
   };
 }
 
